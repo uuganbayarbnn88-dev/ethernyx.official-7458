@@ -15,6 +15,13 @@
       "when": 1795763811877,
       "tag": "0001_bent_snowbird",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1795777104100,
+      "tag": "0002_dapper_exiles",
+      "breakpoints": true
     }
   ]
 }

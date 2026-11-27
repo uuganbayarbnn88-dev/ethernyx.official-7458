@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { ArrowLeft, ArrowRight, Check, Copy, Landmark, MapPin, ShoppingBag } from 'lucide-react';
 import { Link } from 'wouter';
 import { checkoutReceiptIdPattern, transferReferencePattern } from '../../shared/checkout-reference';
+import { instagramUsernamePattern } from '../../shared/checkout-instagram';
 import { client } from '../lib/api';
 import { loadBag, saveBag } from '../lib/bag';
 import { deliveryFee, image, money, products } from '../lib/catalog';
@@ -61,9 +62,15 @@ export default function Checkout() {
     event.preventDefault();
     if (pending || order || !items.length) return;
     const fields = new FormData(event.currentTarget);
+    const instagramUsername = String(fields.get('instagramUsername') ?? '').trim();
+    if (instagramUsername && !instagramUsernamePattern.test(instagramUsername)) {
+      setError('Instagram профайлын холбоос биш, зөвхөн хэрэглэгчийн нэрээ бичээрэй. Жишээ: @ner.');
+      event.currentTarget.querySelector<HTMLInputElement>('#checkout-instagram')?.focus();
+      return;
+    }
     setPending(true); setError('');
     try {
-      const receipt = await client.checkout.create({ phone: String(fields.get('phone')), address: String(fields.get('address')).trim(), items });
+      const receipt = await client.checkout.create({ phone: String(fields.get('phone')), address: String(fields.get('address')).trim(), instagramUsername: instagramUsername || undefined, items });
       setOrder(receipt);
       try { sessionStorage.setItem(receiptKey, JSON.stringify(receipt)); } catch { /* receipt remains visible */ }
       saveBag({});
@@ -107,7 +114,7 @@ export default function Checkout() {
           <section className="checkout-card checkout-progress" aria-labelledby="payment-status">
             <div role="status">
               <h2 id="payment-status"><Check size={19} aria-hidden="true"/> {notified ? 'Баярлалаа!' : 'Шилжүүлэг хийсний дараа'}</h2>
-              {!notified && <p className="checkout-help">Шилжүүлгээ хийсний дараа доорх товчийг дарна уу. Захиалгын утас, хүргэлтийн хаягийг дэлгүүрт имэйлээр илгээнэ.</p>}
+              {!notified && <p className="checkout-help">Шилжүүлгээ хийсний дараа доорх товчийг дарна уу. Захиалгын мэдээллийг дэлгүүрт имэйлээр илгээнэ.</p>}
             </div>
             {!notified ? <button className="btn primary" disabled={pending} type="button" onClick={report}>{pending ? 'Илгээж байна…' : 'Шилжүүлэг хийсэн'}</button> : <dl className="checkout-values"><dt>Захиалгын дугаар</dt><dd>{order.id}</dd><dt>Дүн</dt><dd>{money(order.total)}</dd></dl>}
             {statusError && !notified && <p className="checkout-error" role="status">Өмнөх мэдэгдлийн төлвийг шалгаж чадсангүй. Шилжүүлгээ давталгүйгээр мэдэгдлээ дахин илгээж болно.</p>}
@@ -119,6 +126,11 @@ export default function Checkout() {
             <form className="bank-checkout checkout-form" onSubmit={submit} aria-busy={pending}>
               <label>Утасны дугаар<input name="phone" type="tel" autoComplete="tel" placeholder="99112233" pattern={String.raw`(?:\+976 ?)?[0-9]{8}`} required /></label>
               <label>Хүргэлтийн хаяг<textarea name="address" autoComplete="street-address" placeholder="Дүүрэг, хороо, гудамж эсвэл байр, орц, тоот" minLength={8} maxLength={350} rows={3} required /></label>
+              <div className="grid gap-1.5">
+                <label htmlFor="checkout-instagram">Instagram хэрэглэгчийн нэр</label>
+                <input id="checkout-instagram" name="instagramUsername" type="text" placeholder="@ner" maxLength={31} autoCapitalize="none" spellCheck={false} aria-describedby="checkout-instagram-help" />
+                <p id="checkout-instagram-help" className="text-xs leading-relaxed text-neutral-400">Хаягаа үлдээвэл худалдан авалтын дараа Instagram-аар холбогдож сэтгэгдэл асуух болно. Хоосон орхисон ч захиалах боломжтой.</p>
+              </div>
               <button className="btn primary" disabled={pending} type="submit">{pending ? 'Хадгалж байна…' : 'Төлбөр рүү үргэлжлүүлэх'}<ArrowRight size={15} aria-hidden="true"/></button>
               {error && <p className="checkout-error" role="alert">{error}</p>}
             </form>

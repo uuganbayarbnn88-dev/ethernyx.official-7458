@@ -6,9 +6,9 @@ const emailConfig = () => {
 
 export const checkoutEmailConfigured = () => Boolean(emailConfig());
 
-type Notice = { id: string; total: number; phone: string; address: string; items: { name: string; quantity: number }[] };
+type Notice = { id: string; total: number; phone: string; address: string; instagramUsername: string | null; items: { name: string; quantity: number }[] };
 
-export async function sendCheckoutNotice({ id, total, phone, address, items }: Notice) {
+export async function sendCheckoutNotice({ id, total, phone, address, instagramUsername, items }: Notice) {
   const config = emailConfig();
   if (!config) return false;
   const { key, from, to } = config;
@@ -23,6 +23,7 @@ export async function sendCheckoutNotice({ id, total, phone, address, items }: N
           '', `Захиалга / гүйлгээний утга: ${id}`, `Тулгах дүн: ${total.toLocaleString('en-US')} ₮`,
           `Бараа: ${items.map(item => `${item.name} × ${item.quantity}`).join(', ')}`,
           '', `Холбоо барих утас: ${phone}`, `Хүргэлтийн хаяг: ${address}`,
+          ...(instagramUsername ? [`Instagram (сэтгэгдэл авах): @${instagramUsername}`] : []),
           '', 'Хүргэлт гаргахаас өмнө банкны хуулга дээрх дүн болон гүйлгээний утгыг тулгана уу.',
         ].join('\n'),
       }),

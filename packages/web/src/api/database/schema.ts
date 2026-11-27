@@ -12,6 +12,7 @@ export const orders = sqliteTable('checkout_orders', {
   receiptTokenHash: text(),
   transferReportedAt: integer(),
   notificationAcceptedAt: integer(),
+  instagramUsername: text(),
 });
 
 export const loginLimits = sqliteTable('checkout_login_limits', {
