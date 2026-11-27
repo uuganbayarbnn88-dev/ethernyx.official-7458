@@ -1,4 +1,4 @@
-import { createHash, randomBytes } from 'node:crypto';
+import { createHash, randomBytes, randomInt } from 'node:crypto';
 import { and, eq, isNull, lt, or, sql } from 'drizzle-orm';
 import { ORPCError } from '@orpc/server';
 import { z } from 'zod';
@@ -7,9 +7,10 @@ import { db } from '../database';
 import { notificationLimits, orders } from '../database/schema';
 import { checkoutEmailConfigured, sendCheckoutNotice } from '../services/checkout-email';
 import { products, deliveryFee } from '../../shared/checkout-catalog';
+import { checkoutReceiptIdPattern } from '../../shared/checkout-reference';
 
 const hashToken = (token: string) => createHash('sha256').update(token).digest('hex');
-const receipt = z.object({ id: z.string().regex(/^ENX[A-F0-9]{16}$/), token: z.string().regex(/^[A-Za-z0-9_-]{43}$/) });
+const receipt = z.object({ id: z.string().regex(checkoutReceiptIdPattern), token: z.string().regex(/^[A-Za-z0-9_-]{43}$/) });
 const receiptMatch = ({ id, token }: z.infer<typeof receipt>) => and(eq(orders.id, id), eq(orders.receiptTokenHash, hashToken(token)));
 async function receiptStatus(input: z.infer<typeof receipt>) {
   const [order] = await db.select({ notificationAcceptedAt: orders.notificationAcceptedAt })
@@ -33,10 +34,17 @@ export const checkout = {
       return { name: product.name, quantity: item.quantity, unitPrice: product.price };
     });
     const total = items.reduce((sum, item) => sum + item.unitPrice * item.quantity, deliveryFee);
-    const id = `ENX${randomBytes(8).toString('hex').toUpperCase()}`;
     const token = randomBytes(32).toString('base64url');
-    await db.insert(orders).values({ id, receiptTokenHash: hashToken(token), phone: input.phone, address: input.address, items, total, createdAt: Date.now() });
-    return { id, total, token };
+    const receiptTokenHash = hashToken(token);
+    // The database reserves each reference atomically, even during concurrent checkouts.
+    for (let attempt = 0; attempt < 8; attempt++) {
+      const id = String(randomInt(100_000, 1_000_000));
+      const [order] = await db.insert(orders)
+        .values({ id, receiptTokenHash, phone: input.phone, address: input.address, items, total, createdAt: Date.now() })
+        .onConflictDoNothing({ target: orders.id }).returning({ id: orders.id });
+      if (order) return { id: order.id, total, token };
+    }
+    throw new ORPCError('SERVICE_UNAVAILABLE');
   }),
   status: base.input(receipt).handler(({ input }) => receiptStatus(input)),
   report: base.input(receipt).handler(async ({ input }) => {

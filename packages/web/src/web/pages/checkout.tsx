@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { ArrowLeft, ArrowRight, Check, Copy, Landmark, MapPin, ShoppingBag } from 'lucide-react';
 import { Link } from 'wouter';
+import { checkoutReceiptIdPattern, transferReferencePattern } from '../../shared/checkout-reference';
 import { client } from '../lib/api';
 import { loadBag, saveBag } from '../lib/bag';
 import { deliveryFee, image, money, products } from '../lib/catalog';
@@ -12,7 +13,7 @@ const account = '130100216374';
 function readReceipt(): Receipt | null {
   try {
     const value = JSON.parse(sessionStorage.getItem(receiptKey) ?? 'null');
-    return value && typeof value.id === 'string' && /^ENX[A-F0-9]{16}$/.test(value.id) && typeof value.token === 'string' && /^[A-Za-z0-9_-]{43}$/.test(value.token) && Number.isSafeInteger(value.total) && value.total > 0 ? value : null;
+    return value && typeof value.id === 'string' && checkoutReceiptIdPattern.test(value.id) && typeof value.token === 'string' && /^[A-Za-z0-9_-]{43}$/.test(value.token) && Number.isSafeInteger(value.total) && value.total > 0 ? value : null;
   } catch { return null; }
 }
 
@@ -98,7 +99,9 @@ export default function Checkout() {
               <dt>Гүйлгээний утга</dt><dd><button className="bank-copy checkout-copy" type="button" aria-label={`Гүйлгээний утга хуулах: ${order.id}`} onClick={() => copy(order.id, 'Гүйлгээний утгыг')}>{order.id}<Copy size={14} aria-hidden="true"/></button></dd>
             </dl>
             <dl className="checkout-values checkout-totals"><dt className="checkout-sum">Шилжүүлэх дүн</dt><dd className="checkout-sum">{money(order.total)}</dd></dl>
-            <p className="checkout-note">Шилжүүлэхдээ гүйлгээний утгад захиалгын дугаарыг бүтнээр нь бичээрэй.</p>
+            <p className="checkout-note">{transferReferencePattern.test(order.id)
+              ? 'Гүйлгээний утгад зөвхөн дээрх 6 цифрийг зайгүй бичээрэй.'
+              : 'Шилжүүлэхдээ гүйлгээний утгад захиалгын дугаарыг бүтнээр нь бичээрэй.'}</p>
             <span className="checkout-status" role="status">{copied}</span>
           </section>}
           <section className="checkout-card checkout-progress" aria-labelledby="payment-status">

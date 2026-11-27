@@ -31,8 +31,16 @@ function Index() {
     <main>
       <section className="hero" aria-labelledby="hero-title"><div className="hero-copy"><p className="eyebrow">Handmade audio jewelry</p><h1 id="hero-title"><img src={image('ethernyx-hero-mark-hd')} width={1128} height={536} alt="ETHERNYX"/></h1><p className="hero-tagline">Wired different</p><a className="btn primary" href="#collection">Shop now</a><SiteSound/></div></section>
       <section id="collection" className="collection"><div className="section-head"><p className="section-label">Discover</p><h2>The Collection</h2></div>
-      <div className="product-grid">{products.map(p => <article className="product-card" key={p.id}><button className="product-image" onClick={() => view(p)} aria-label={`${p.name} — зураг үзэх`}><img src={image(p.images[0])} alt={p.name} loading="lazy"/></button><div className="card-info"><button className="product-name" onClick={() => view(p)}>ETHERNYX — {p.short}</button><strong>{money(p.price)}</strong><button className="btn quick-add" onClick={() => add(p)} aria-label={`${p.name} сагсанд нэмэх`}>Add to cart</button></div></article>)}</div></section>
-      <section id="about" className="text-section about"><p className="section-label">About Ethernyx</p><h2>Wired Different.</h2><p className="about-copy">ETHERNYX is a handmade audio jewelry brand created for those who see sound as a part of their style.</p></section>
+      <div className="product-grid">{products.map(p => <article className="product-card" key={p.id}><button className="product-image" onClick={() => view(p)} aria-label={`${p.name} — зураг үзэх`}><img src={image(p.images[0])} alt={p.name} loading="lazy"/></button><div className="card-info"><button className="product-name" onClick={() => view(p)}>ETHERNYX — {p.short}</button><strong>{money(p.price)}</strong><button className="btn quick-add" onClick={() => add(p)} aria-label={`${p.name} сагсанд нэмэх`}>Сагсанд нэмэх</button></div></article>)}</div></section>
+      <section id="about" className="text-section about">
+        <p className="section-label">About Ethernyx</p>
+        <h2>Wired Different.</h2>
+        <div className="about-copy space-y-4" lang="en">
+          <p>We grew up in a world where everything became wireless. Convenience became the standard, and cables became something to leave behind. But we believed some things deserve to be more than just functional.</p>
+          <p>So we created Ethernyx - an earphone designed to be heard, but also designed to be worn. Not everything precious is meant to be put away.</p>
+          <p>Step into the world of Ethernyx. The journey begins now.</p>
+        </div>
+      </section>
       <section id="contact" className="text-section contact">
         <h2>ETHERNYX</h2>
         <div className="flex flex-wrap justify-center gap-x-2.5 sm:gap-x-8">

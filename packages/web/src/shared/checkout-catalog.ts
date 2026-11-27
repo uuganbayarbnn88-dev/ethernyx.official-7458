@@ -1,6 +1,6 @@
 export const deliveryFee = 5000;
 export const products = [
-  { id: 'spike', model: '01', name: 'Өргөст гинжтэй чихэвч', short: 'Өргөст гинж', price: 1000,
+  { id: 'spike', model: '01', name: 'Өргөст гинжтэй чихэвч', short: 'Өргөст гинж', price: 59900,
     images: ['ethernyx-1', 'ethernyx-2', 'ethernyx-3'],
     description: 'Мөнгөлөг, өргөст хэлбэрийн гинжээр чимэглэсэн утастай чихэвч.' },
   { id: 'link', model: '02', name: 'Холбоост гинжтэй чихэвч', short: 'Холбоост гинж', price: 59900,
