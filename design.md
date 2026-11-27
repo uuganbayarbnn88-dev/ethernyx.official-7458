@@ -15,3 +15,5 @@ Checkout update: bank transfer only, flat 5,000 ₮ delivery, guest phone and ad
 Transfer notice: the buyer clicks «Шилжүүлэг хийсэн» after sending a transfer. Send one plain-text notification to the configured merchant Gmail with order details, phone and address. On provider acceptance, show «Мэдэгдэл илгээгдлээ» and explain that payment is not automatically verified. If sending fails, retain the receipt and allow a throttled retry. The merchant checks the bank statement independently; there is no admin console.
 
 Checkout save repair: after server save, scroll to the payment step and focus its heading. Leave the form and cart intact on failure, distinguish input validation from service unavailability, and never ask the customer to transfer after a failed save.
+
+Collection sale: on both product cards and in the product detail, use a compact violet-outline discount badge, a muted struck-through original price, and a brighter sale price. Keep the two-card layout and leave checkout totals based on the existing sale price.

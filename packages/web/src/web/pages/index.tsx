@@ -11,6 +11,16 @@ function Dialog({ title, close, children, drawer = false }: { title: string; clo
   return <dialog className={drawer ? 'dialog drawer' : 'dialog'} ref={ref} aria-label={title} onCancel={close} onClick={event => { if (event.target === ref.current) { const { left, right, top, bottom } = ref.current.getBoundingClientRect(); if (event.clientX < left || event.clientX > right || event.clientY < top || event.clientY > bottom) close(); } }}><div className="dialog-head"><h2>{title}</h2><button className="circle-btn" aria-label="Хаах" onClick={close}><X size={20}/></button></div>{children}</dialog>;
 }
 function Logo() { return <a className="logo" href="#home" aria-label="Ethernyx home"><img src={image('ethernyx-wordmark')} alt="ETHERNYX"/></a>; }
+function ProductPrice({ product }: { product: Product }) {
+  const discount = Math.round((1 - product.price / product.originalPrice) * 100);
+  return <div className="product-pricing">
+    <span className="sale-badge" aria-label={`${discount}% хямдрал`}>−{discount}%</span>
+    <div className="product-price-row">
+      <span className="sr-only">Анхны үнэ:</span><s>{money(product.originalPrice)}</s>
+      <span className="sr-only">Хямдарсан үнэ:</span><strong>{money(product.price)}</strong>
+    </div>
+  </div>;
+}
 function Index() {
   const [bag, setBag] = useState(loadBag);
   useEffect(() => { saveBag(bag); }, [bag]);
@@ -31,7 +41,7 @@ function Index() {
     <main>
       <section className="hero" aria-labelledby="hero-title"><div className="hero-copy"><p className="eyebrow">Handmade audio jewelry</p><h1 id="hero-title"><img src={image('ethernyx-hero-mark-hd')} width={1128} height={536} alt="ETHERNYX"/></h1><p className="hero-tagline">Wired different</p><a className="btn primary" href="#collection">Shop now</a><SiteSound/></div></section>
       <section id="collection" className="collection"><div className="section-head"><p className="section-label">Discover</p><h2>The Collection</h2></div>
-      <div className="product-grid">{products.map(p => <article className="product-card" key={p.id}><button className="product-image" onClick={() => view(p)} aria-label={`${p.name} — зураг үзэх`}><img src={image(p.images[0])} alt={p.name} loading="lazy"/></button><div className="card-info"><button className="product-name" onClick={() => view(p)}>ETHERNYX — {p.short}</button><strong>{money(p.price)}</strong><button className="btn quick-add" onClick={() => add(p)} aria-label={`${p.name} сагсанд нэмэх`}>Сагсанд нэмэх</button></div></article>)}</div></section>
+      <div className="product-grid">{products.map(p => <article className="product-card" key={p.id}><button className="product-image" onClick={() => view(p)} aria-label={`${p.name} — зураг үзэх`}><img src={image(p.images[0])} alt={p.name} loading="lazy"/></button><div className="card-info"><button className="product-name" onClick={() => view(p)}>ETHERNYX — {p.short}</button><ProductPrice product={p}/><button className="btn quick-add" onClick={() => add(p)} aria-label={`${p.name} сагсанд нэмэх`}>Сагсанд нэмэх</button></div></article>)}</div></section>
       <section id="about" className="text-section about">
         <p className="section-label">About Ethernyx</p>
         <h2>Wired Different.</h2>
@@ -61,7 +71,7 @@ function Index() {
       <dl className="checkout-values"><dt>Бараа</dt><dd>{money(total)}</dd><dt>Хүргэлт</dt><dd>{money(deliveryFee)}</dd><dt className="checkout-sum">Нийт</dt><dd className="checkout-sum">{money(total + deliveryFee)}</dd></dl>
       <Link className="btn primary" href="/checkout">Дансаар төлөх <ArrowRight size={14} aria-hidden="true"/></Link>
     </div>}</Dialog>}
-    {active && <Dialog title={active.name} close={() => setActive(null)}><div className="product-detail"><div className="gallery"><div className="gallery-main"><img src={image(active.images[slide])} alt={`${active.name} — зураг ${slide + 1}`}/><button className="gallery-prev circle-btn" aria-label="Өмнөх зураг" onClick={() => setSlide((slide + active.images.length - 1) % active.images.length)}><ChevronLeft size={20}/></button><button className="gallery-next circle-btn" aria-label="Дараагийн зураг" onClick={() => setSlide((slide + 1) % active.images.length)}><ChevronRight size={20}/></button></div><div className="thumbs">{active.images.map((src,i) => <button key={src} aria-label={`Зураг ${i+1}`} aria-pressed={slide === i} onClick={() => setSlide(i)}><img src={image(src)} alt=""/></button>)}</div></div><div className="detail-copy"><div className="section-label">ЗАГВАР {active.model}</div><strong>{money(active.price)}</strong><p>{active.description}</p><button className="btn dark" onClick={() => { add(active); setActive(null); setPanel(true); }}><ShoppingBag size={17}/> Сагсанд нэмэх</button></div></div></Dialog>}
+    {active && <Dialog title={active.name} close={() => setActive(null)}><div className="product-detail"><div className="gallery"><div className="gallery-main"><img src={image(active.images[slide])} alt={`${active.name} — зураг ${slide + 1}`}/><button className="gallery-prev circle-btn" aria-label="Өмнөх зураг" onClick={() => setSlide((slide + active.images.length - 1) % active.images.length)}><ChevronLeft size={20}/></button><button className="gallery-next circle-btn" aria-label="Дараагийн зураг" onClick={() => setSlide((slide + 1) % active.images.length)}><ChevronRight size={20}/></button></div><div className="thumbs">{active.images.map((src,i) => <button key={src} aria-label={`Зураг ${i+1}`} aria-pressed={slide === i} onClick={() => setSlide(i)}><img src={image(src)} alt=""/></button>)}</div></div><div className="detail-copy"><div className="section-label">ЗАГВАР {active.model}</div><ProductPrice product={active}/><p>{active.description}</p><button className="btn dark" onClick={() => { add(active); setActive(null); setPanel(true); }}><ShoppingBag size={17}/> Сагсанд нэмэх</button></div></div></Dialog>}
     {toast && !panel && <div role="status" className="toast"><Check size={17}/>{toast}<button onClick={() => { setToast(''); setPanel(true); }}>Сагс харах <ArrowRight size={14}/></button></div>}
   </div>;
 }
