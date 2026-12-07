@@ -17,3 +17,5 @@ Transfer notice: the buyer clicks «Шилжүүлэг хийсэн» after send
 Checkout save repair: after server save, scroll to the payment step and focus its heading. Leave the form and cart intact on failure, distinguish input validation from service unavailability, and never ask the customer to transfer after a failed save.
 
 Collection sale: on both product cards and in the product detail, use a compact violet-outline discount badge, a muted struck-through original price, and a brighter sale price. Keep the two-card layout and leave checkout totals based on the existing sale price.
+
+MP3 player: add a third collection card using the supplied silver player photo on its original light background. Keep the existing two discounts separate from the player’s fixed 25,000 ₮ price. Use three columns on desktop and center the final card in the two-column mobile layout.
