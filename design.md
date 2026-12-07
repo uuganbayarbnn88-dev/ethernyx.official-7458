@@ -19,3 +19,5 @@ Checkout save repair: after server save, scroll to the payment step and focus it
 Collection sale: on both product cards and in the product detail, use a compact violet-outline discount badge, a muted struck-through original price, and a brighter sale price. Keep the two-card layout and leave checkout totals based on the existing sale price.
 
 MP3 player: add a third collection card using the supplied silver player photo on its original light background. Keep the existing two discounts separate from the player’s fixed 25,000 ₮ price. Use three columns on desktop and center the final card in the two-column mobile layout.
+
+MP3 photo update: replace the white-background storefront photo with the supplied gray-background version. Note that no memory card is included, on both the card and the product detail.

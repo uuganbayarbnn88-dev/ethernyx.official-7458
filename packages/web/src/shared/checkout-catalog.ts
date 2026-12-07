@@ -8,6 +8,7 @@ export type Product = {
   price: number;
   images: [string, ...string[]];
   description: string;
+  packageNote?: string;
 };
 
 export const products: Product[] = [
@@ -18,6 +19,7 @@ export const products: Product[] = [
     images: ['ethernyx-4', 'ethernyx-5', 'ethernyx-6'],
     description: 'Мөнгөлөг урт холбоос бүхий гинжээр чимэглэсэн утастай чихэвч.' },
   { id: 'mini-mp3', model: '03', name: 'Мини USB MP3 тоглуулагч', short: 'Мини USB MP3 тоглуулагч', price: 25000,
-    images: ['ethernyx-mini-mp3'],
-    description: 'Дижитал LCD дэлгэцтэй, авсаархан USB MP3 тоглуулагч. 32 ГБ хүртэлх TF (microSD) санах ойн карт дэмжинэ.' },
+    images: ['ethernyx-mini-mp3-gray'],
+    description: 'Мөнгөлөг өнгөтэй, дижитал LCD дэлгэцтэй, авсаархан USB MP3 тоглуулагч. 32 ГБ хүртэлх TF (microSD) санах ойн карт дэмжинэ.',
+    packageNote: 'Санах ойн карт дагалдахгүй.' },
 ];
