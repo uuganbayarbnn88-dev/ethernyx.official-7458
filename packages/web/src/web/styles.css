@@ -173,6 +173,8 @@ html{scroll-padding-top:var(--header-height)}
 .product-card{display:flex;flex-direction:column}
 .card-info{flex:1;display:flex;flex-direction:column;align-items:center}
 .card-info .quick-add{margin-top:auto}
+.product-image:not(.product-image-player) img{aspect-ratio:auto 1040 / 1346;object-fit:contain}
+.product-image:not(.product-image-player):hover img{transform:none}
 .product-image-player{background:#aeaeae}
 .product-image-player img{object-fit:cover;object-position:center;filter:none}
 .product-image-player:hover img{filter:none}

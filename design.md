@@ -21,3 +21,5 @@ Collection sale: on both product cards and in the product detail, use a compact 
 MP3 player: add a third collection card using the supplied silver player photo on its original light background. Keep the existing two discounts separate from the player’s fixed 25,000 ₮ price. Use three columns on desktop and center the final card in the two-column mobile layout.
 
 MP3 photo update: replace the white-background storefront photo with the supplied gray-background version. Note that no memory card is included, on both the card and the product detail.
+
+Headphone covers: show the full original photos at their native proportions on both collection cards. Keep the MP3 cover framing unchanged.
