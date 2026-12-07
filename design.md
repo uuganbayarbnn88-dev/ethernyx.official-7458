@@ -22,4 +22,4 @@ MP3 player: add a third collection card using the supplied silver player photo o
 
 MP3 photo update: replace the white-background storefront photo with the supplied gray-background version. Note that no memory card is included, on both the card and the product detail.
 
-Headphone covers: show the full original photos at their native proportions on both collection cards. Keep the MP3 cover framing unchanged.
+Collection covers: align all three cards with the same portrait image frame. Show both headphone photos and the MP3 photo without cropping or zooming. Match the MP3 frame background to its source photo. Keep the buy buttons aligned within each row and retain the centered MP3 card on narrow screens.
