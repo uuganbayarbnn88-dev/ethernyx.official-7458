@@ -187,13 +187,7 @@ html{scroll-padding-top:var(--header-height)}
 .site-sound[hidden],.radio-panel[hidden]{display:none}
 .sound-toggle{display:flex;align-items:center;gap:7px;min-height:44px;padding:0 11px;background:#141414;color:#e9e7e7;border:1px solid #595659;font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
 .sound-toggle:hover,.sound-toggle[aria-expanded=true]{background:#252325;color:#fff}
-.radio-panel{position:absolute;right:0;bottom:calc(100% + 8px);width:min(350px,calc(100vw - 28px));max-height:calc(100dvh - 127px);overflow:auto;border:1px solid #575457;background:#0c0c0c;color:var(--ink);text-align:left;color-scheme:dark;box-shadow:0 12px 36px #0008}
-.radio-sources{display:flex;gap:6px;padding:0 10px 10px}
-.radio-sources button{flex:1;min-height:36px;border:1px solid #4d494d;font-size:11px;color:#ccc}
-.radio-sources button:hover,.radio-sources button[aria-pressed=true]{background:#2b282c;color:#fff}
-.radio-spotify{padding:0 9px 10px}
-.radio-spotify iframe{display:block;width:100%;height:clamp(152px,calc(100dvh - 280px),352px);border:0}
-.radio-spotify a{display:inline-flex;align-items:center;min-height:34px;font-size:11px;color:#dbd8db;text-decoration:underline;text-underline-offset:3px}
+.radio-panel{position:absolute;right:0;bottom:calc(100% + 8px);width:min(300px,calc(100vw - 28px));max-height:calc(100dvh - 127px);overflow:auto;border:1px solid #575457;background:#0c0c0c;color:var(--ink);text-align:left;color-scheme:dark;box-shadow:0 12px 36px #0008}
 .radio-head{display:flex;align-items:center;justify-content:space-between;padding:7px 9px 7px 16px}
 .radio-head h2{font-size:12px;font-weight:700;letter-spacing:.17em}
 .radio-head button{display:grid;place-items:center;width:44px;height:44px;color:#ccc}
@@ -212,6 +206,5 @@ html{scroll-padding-top:var(--header-height)}
 .radio-seek:disabled{cursor:default;opacity:.7}
 .radio-times{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid #454345;padding-top:8px;font-size:11px;color:#c8c5c8;font-variant-numeric:tabular-nums}
 .radio-times span:last-child{text-align:right}
-.radio-credit{margin-top:9px;font-size:11px;color:#b0adb0}
-.radio-credit a{text-decoration:underline;text-underline-offset:2px}
+.radio-error{margin-top:9px;font-size:11px;color:#b0adb0}
 @media(max-height:540px){.radio-spectrum canvas{height:72px}.radio-spectrum{padding:8px 16px 12px}}
