@@ -2,7 +2,6 @@ import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { ArrowRight, ArrowUpRight, Check, ChevronLeft, ChevronRight, Minus, Plus, ShoppingBag, X } from 'lucide-react';
 import { Link } from 'wouter';
 import { loadBag, saveBag } from '../lib/bag';
-import { SiteSound } from '../components/site-sound';
 import { deliveryFee, image, money, products, store, type Product } from '../lib/catalog';
 
 function Dialog({ title, close, children, drawer = false }: { title: string; close: () => void; children: ReactNode; drawer?: boolean }) {
@@ -41,7 +40,7 @@ function Index() {
   return <div id="home" className="storefront">
     <header className="site-header"><div className="wrap nav-inner"><Logo/><nav aria-label="Үндсэн цэс"><a href="#home">Home</a><a href="#collection">Shop</a><a href="#about">About</a><a href="#contact">Contact</a><button className="nav-bag" aria-label={`Сагс, ${count} бараа`} onClick={() => setPanel(true)}><ShoppingBag size={14}/>{count > 0 && <span>{count}</span>}</button></nav></div></header>
     <main>
-      <section className="hero" aria-labelledby="hero-title"><div className="hero-copy"><p className="eyebrow">Handmade audio jewelry</p><h1 id="hero-title"><img src={image('ethernyx-hero-mark-hd')} width={1128} height={536} alt="ETHERNYX"/></h1><p className="hero-tagline">Wired different</p><a className="btn primary" href="#collection">Shop now</a><SiteSound/></div></section>
+      <section className="hero" aria-labelledby="hero-title"><div className="hero-copy"><p className="eyebrow">Handmade audio jewelry</p><h1 id="hero-title"><img src={image('ethernyx-hero-mark-hd')} width={1128} height={536} alt="ETHERNYX"/></h1><p className="hero-tagline">Wired different</p><a className="btn primary" href="#collection">Shop now</a></div></section>
       <section id="collection" className="collection"><div className="section-head"><p className="section-label">Discover</p><h2>The Collection</h2></div>
       <div className="product-grid">{products.map(p => <article className="product-card" key={p.id}><button className={`product-image${p.id === 'mini-mp3' ? ' product-image-player' : ''}`} onClick={() => view(p)} aria-label={`${p.name} — зураг үзэх`}><img src={image(p.images[0])} alt={p.name} loading="lazy"/></button><div className="card-info"><button className="product-name" onClick={() => view(p)}>ETHERNYX — {p.short}</button><ProductPrice product={p}/>{p.packageNote && <p className="product-package-note">{p.packageNote}</p>}<button className="btn quick-add" onClick={() => add(p)} aria-label={`${p.name} сагсанд нэмэх`}>Сагсанд нэмэх</button></div></article>)}</div></section>
       <section id="about" className="text-section about">
