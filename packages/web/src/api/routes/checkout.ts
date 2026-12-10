@@ -24,7 +24,7 @@ export const checkout = {
   create: base.input(z.object({
     phone: z.string().trim().regex(/^(?:\+976\s?)?\d{8}$/),
     address: z.string().trim().min(8).max(350),
-    instagramUsername: z.string().trim().max(31).refine(value => !value || instagramUsernamePattern.test(value)).optional(),
+    instagramUsername: z.string().trim().regex(instagramUsernamePattern),
     items: z.array(z.object({ id: z.string().max(24), quantity: z.number().int().min(1).max(20) })).min(1).max(products.length),
   })).handler(async ({ input }) => {
     // Do not ask buyers to transfer when the merchant notification is not configured.
@@ -38,7 +38,7 @@ export const checkout = {
     const total = items.reduce((sum, item) => sum + item.unitPrice * item.quantity, deliveryFee);
     const token = randomBytes(32).toString('base64url');
     const receiptTokenHash = hashToken(token);
-    const instagramUsername = input.instagramUsername?.replace(/^@/, '').toLowerCase() || null;
+    const instagramUsername = input.instagramUsername.replace(/^@/, '').toLowerCase();
     // The database reserves each reference atomically, even during concurrent checkouts.
     for (let attempt = 0; attempt < 8; attempt++) {
       const id = String(randomInt(100_000, 1_000_000));

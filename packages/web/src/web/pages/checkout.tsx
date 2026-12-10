@@ -63,21 +63,23 @@ export default function Checkout() {
     if (pending || order || !items.length) return;
     const fields = new FormData(event.currentTarget);
     const instagramUsername = String(fields.get('instagramUsername') ?? '').trim();
-    if (instagramUsername && !instagramUsernamePattern.test(instagramUsername)) {
-      setError('Instagram профайлын холбоос биш, зөвхөн хэрэглэгчийн нэрээ бичээрэй. Жишээ: @ner.');
+    if (!instagramUsernamePattern.test(instagramUsername)) {
+      setError(instagramUsername
+        ? 'Instagram профайлын холбоос биш, зөвхөн хэрэглэгчийн нэрээ бичээрэй. Жишээ: @ner.'
+        : 'Instagram хэрэглэгчийн нэрээ оруулна уу.');
       event.currentTarget.querySelector<HTMLInputElement>('#checkout-instagram')?.focus();
       return;
     }
     setPending(true); setError('');
     try {
-      const receipt = await client.checkout.create({ phone: String(fields.get('phone')), address: String(fields.get('address')).trim(), instagramUsername: instagramUsername || undefined, items });
+      const receipt = await client.checkout.create({ phone: String(fields.get('phone')), address: String(fields.get('address')).trim(), instagramUsername, items });
       setOrder(receipt);
       try { sessionStorage.setItem(receiptKey, JSON.stringify(receipt)); } catch { /* receipt remains visible */ }
       saveBag({});
     } catch (reason) {
       const code = (reason as { code?: string } | null)?.code;
       setError(code === 'BAD_REQUEST'
-        ? 'Утасны дугаар, хүргэлтийн хаяг болон сагсаа шалгана уу.'
+        ? 'Утасны дугаар, хүргэлтийн хаяг, Instagram хэрэглэгчийн нэр болон сагсаа шалгана уу.'
         : 'Одоогоор захиалга хадгалах боломжгүй байна. Мөнгө шилжүүлэхгүйгээр түр хүлээгээд дахин оролдоорой.');
     } finally { setPending(false); }
   };
@@ -128,8 +130,8 @@ export default function Checkout() {
               <label>Хүргэлтийн хаяг<textarea name="address" autoComplete="street-address" placeholder="Дүүрэг, хороо, гудамж эсвэл байр, орц, тоот" minLength={8} maxLength={350} rows={3} required /></label>
               <div className="grid gap-1.5">
                 <label htmlFor="checkout-instagram">Instagram хэрэглэгчийн нэр</label>
-                <input id="checkout-instagram" name="instagramUsername" type="text" placeholder="@ner" maxLength={31} autoCapitalize="none" spellCheck={false} aria-describedby="checkout-instagram-help" />
-                <p id="checkout-instagram-help" className="text-xs leading-relaxed text-neutral-400">Хаягаа үлдээвэл худалдан авалтын дараа Instagram-аар холбогдож сэтгэгдэл асуух болно. Хоосон орхисон ч захиалах боломжтой.</p>
+                <input id="checkout-instagram" name="instagramUsername" type="text" placeholder="@ner" maxLength={31} autoCapitalize="none" spellCheck={false} aria-describedby="checkout-instagram-help" required />
+                <p id="checkout-instagram-help" className="text-xs leading-relaxed text-neutral-400">Төлбөр рүү үргэлжлүүлэхийн тулд Instagram хэрэглэгчийн нэрээ заавал оруулна уу. Жишээ: @ner.</p>
               </div>
               <button className="btn primary" disabled={pending} type="submit">{pending ? 'Хадгалж байна…' : 'Төлбөр рүү үргэлжлүүлэх'}<ArrowRight size={15} aria-hidden="true"/></button>
               {error && <p className="checkout-error" role="alert">{error}</p>}
