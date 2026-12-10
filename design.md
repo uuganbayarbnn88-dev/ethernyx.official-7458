@@ -25,3 +25,5 @@ MP3 photo update: replace the white-background storefront photo with the supplie
 Checkout contact: require an Instagram username alongside the phone and address before showing payment details. Preserve existing receipts.
 
 Collection covers: align all three cards with the same portrait image frame. Show both headphone photos and the MP3 photo without cropping or zooming. Match the MP3 frame background to its source photo. Keep the buy buttons aligned within each row and retain the centered MP3 card on narrow screens.
+
+Radio: the existing Sound button opens a compact, monochrome ETHERNYX / RADIO dialog. Use a real segmented spectrum, track and artist labels, previous/play/next, and a scrubbable timeline. Keep playback opt-in and allow the panel to close while a track keeps playing. Credit both licensed instrumentals in the player. No checkout or API changes.

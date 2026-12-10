@@ -185,3 +185,28 @@ html{scroll-padding-top:var(--header-height)}
   .product-card:last-child:nth-child(odd){grid-column:2 / span 2}
 }
 @media(max-width:570px){.product-grid{width:calc(100% - 28px)}}
+
+/* ETHERNYX radio */
+.radio-panel{position:fixed;inset:0;margin:auto;width:min(360px,calc(100vw - 32px));max-height:calc(100dvh - 32px);padding:0;overflow:auto;border:1px solid #575457;background:#0c0c0c;color:var(--ink);text-align:left;color-scheme:dark;box-shadow:0 18px 64px #0009}
+.radio-panel::backdrop{background:#0009;backdrop-filter:blur(3px)}
+.radio-head{display:flex;align-items:center;justify-content:space-between;padding:7px 9px 7px 16px}
+.radio-head h2{font-size:12px;font-weight:700;letter-spacing:.17em}
+.radio-head button{display:grid;place-items:center;width:44px;height:44px;color:#ccc}
+.radio-head button:hover{color:#fff;background:#242424}
+.radio-spectrum{padding:16px 16px 22px}
+.radio-spectrum canvas{display:block;width:100%;height:118px}
+.radio-body{border-top:1px solid #454345;background:#141414;padding:13px 16px 15px}
+.radio-track h3{font-size:17px;font-weight:700;line-height:1.2}
+.radio-track p{margin-top:4px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#b0adb0}
+.radio-controls{display:flex;justify-content:center;gap:9px;margin:14px 0 10px}
+.radio-controls button{display:grid;place-items:center;width:46px;height:44px;background:#1b1b1b;border:1px solid #626062}
+.radio-controls button:hover{background:#2e2e2e}
+.radio-controls .radio-play{width:58px;background:#dedcdc;color:#121212;border-color:#dedcdc}
+.radio-controls .radio-play:hover{background:#fff}
+.radio-seek{display:block;width:100%;height:24px;cursor:pointer;accent-color:#eceaea}
+.radio-seek:disabled{cursor:default;opacity:.7}
+.radio-times{display:grid;grid-template-columns:1fr auto 1fr;border-top:1px solid #454345;padding-top:8px;font-size:11px;color:#c8c5c8;font-variant-numeric:tabular-nums}
+.radio-times span:last-child{text-align:right}
+.radio-credit{margin-top:9px;font-size:11px;color:#b0adb0}
+.radio-credit a{text-decoration:underline;text-underline-offset:2px}
+@media(max-height:540px){.radio-spectrum canvas{height:72px}.radio-spectrum{padding:8px 16px 12px}}
